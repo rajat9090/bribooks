@@ -1,0 +1,323 @@
+{
+  "info": {
+    "name": "BriBooks CI3 Backend Assignment",
+    "description": "Postman collection for BriBooks CI3 JWT auth and book CRUD APIs.",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "variable": [
+    {
+      "key": "base_url",
+      "value": "http://localhost/bribooks"
+    },
+    {
+      "key": "token",
+      "value": ""
+    },
+    {
+      "key": "book_id",
+      "value": "1"
+    }
+  ],
+  "item": [
+    {
+      "name": "Auth",
+      "item": [
+        {
+          "name": "Register",
+          "request": {
+            "method": "POST",
+            "header": [],
+            "body": {
+              "mode": "urlencoded",
+              "urlencoded": [
+                {
+                  "key": "name",
+                  "value": "Admin",
+                  "type": "text"
+                },
+                {
+                  "key": "email",
+                  "value": "admin@example.com",
+                  "type": "text"
+                },
+                {
+                  "key": "password",
+                  "value": "123456",
+                  "type": "text"
+                },
+                {
+                  "key": "confirm_password",
+                  "value": "123456",
+                  "type": "text"
+                }
+              ]
+            },
+            "url": {
+              "raw": "{{base_url}}/auth/sign_up",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "auth",
+                "sign_up"
+              ]
+            }
+          }
+        },
+        {
+          "name": "Login",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "exec": [
+                  "const response = pm.response.json();",
+                  "if (response.token) {",
+                  "    pm.collectionVariables.set('token', response.token);",
+                  "}"
+                ],
+                "type": "text/javascript"
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [],
+            "body": {
+              "mode": "urlencoded",
+              "urlencoded": [
+                {
+                  "key": "email",
+                  "value": "admin@example.com",
+                  "type": "text"
+                },
+                {
+                  "key": "password",
+                  "value": "123456",
+                  "type": "text"
+                }
+              ]
+            },
+            "url": {
+              "raw": "{{base_url}}/auth/sign_in",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "auth",
+                "sign_in"
+              ]
+            }
+          }
+        }
+      ]
+    },
+    {
+      "name": "Books",
+      "item": [
+        {
+          "name": "Book List",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{token}}",
+                "type": "text"
+              }
+            ],
+            "url": {
+              "raw": "{{base_url}}/books/list",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "books",
+                "list"
+              ]
+            }
+          }
+        },
+        {
+          "name": "Book Detail",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{token}}",
+                "type": "text"
+              }
+            ],
+            "url": {
+              "raw": "{{base_url}}/books/show/{{book_id}}",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "books",
+                "show",
+                "{{book_id}}"
+              ]
+            }
+          }
+        },
+        {
+          "name": "Create Book",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{token}}",
+                "type": "text"
+              }
+            ],
+            "body": {
+              "mode": "formdata",
+              "formdata": [
+                {
+                  "key": "title",
+                  "value": "Postman Book",
+                  "type": "text"
+                },
+                {
+                  "key": "author",
+                  "value": "Postman Author",
+                  "type": "text"
+                },
+                {
+                  "key": "isbn",
+                  "value": "POSTMAN-001",
+                  "type": "text"
+                },
+                {
+                  "key": "price",
+                  "value": "199",
+                  "type": "text"
+                },
+                {
+                  "key": "published_date",
+                  "value": "2026-05-21",
+                  "type": "text"
+                },
+                {
+                  "key": "description",
+                  "value": "Created from Postman.",
+                  "type": "text"
+                },
+                {
+                  "key": "cover_image",
+                  "type": "file",
+                  "src": ""
+                }
+              ]
+            },
+            "url": {
+              "raw": "{{base_url}}/books/save",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "books",
+                "save"
+              ]
+            }
+          }
+        },
+        {
+          "name": "Update Book",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{token}}",
+                "type": "text"
+              }
+            ],
+            "body": {
+              "mode": "formdata",
+              "formdata": [
+                {
+                  "key": "id",
+                  "value": "{{book_id}}",
+                  "type": "text"
+                },
+                {
+                  "key": "title",
+                  "value": "Updated Postman Book",
+                  "type": "text"
+                },
+                {
+                  "key": "author",
+                  "value": "Postman Author",
+                  "type": "text"
+                },
+                {
+                  "key": "isbn",
+                  "value": "POSTMAN-001",
+                  "type": "text"
+                },
+                {
+                  "key": "price",
+                  "value": "249",
+                  "type": "text"
+                },
+                {
+                  "key": "published_date",
+                  "value": "2026-05-21",
+                  "type": "text"
+                },
+                {
+                  "key": "description",
+                  "value": "Updated from Postman.",
+                  "type": "text"
+                },
+                {
+                  "key": "cover_image",
+                  "type": "file",
+                  "src": ""
+                }
+              ]
+            },
+            "url": {
+              "raw": "{{base_url}}/books/save",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "books",
+                "save"
+              ]
+            }
+          }
+        },
+        {
+          "name": "Soft Delete Book",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{token}}",
+                "type": "text"
+              }
+            ],
+            "url": {
+              "raw": "{{base_url}}/books/remove/{{book_id}}",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "books",
+                "remove",
+                "{{book_id}}"
+              ]
+            }
+          }
+        }
+      ]
+    }
+  ]
+}
